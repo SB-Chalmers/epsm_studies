@@ -73,6 +73,22 @@ evidence: its location is retained because Data source provenance refers to thes
 paths. It is excluded from installation and normal test discovery. Current
 construction defaults and original source evidence remain owned by Data.
 
+## Reproducible study runs
+
+A recorded run must be rebuildable from its manifest. Before it starts, call
+`epsm_studies.provenance.code_provenance()`: it records the version, location and
+git commit of every EPSM package, including `epsm_lca`, and refuses checkouts with
+uncommitted changes. Pass `allow_dirty=True` with a `diffs` folder to run anyway; the
+full diff of each checkout is then saved beside the manifest, not only its hash.
+When the run ends, `check_unchanged(record)` lists any package whose source moved
+while it ran, and `archive_outputs(run_folder, archive_root)` packs the raw outputs
+into a fixed place and returns their checksum for the manifest.
+
+Install pinned commits (for example from the release's `compatibility.json`) into a
+fresh environment for recorded runs, rather than editable installs of checkouts you
+keep working in. The catalogue validation runners in `validation/catalogue/` follow
+this; see [its reproduce steps](../validation/catalogue/national.md#reproduce).
+
 ## Operation logging
 
 Library calls use Python's standard `logging` module and install no console or
