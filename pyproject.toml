@@ -26,4 +26,4 @@ namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-norecursedirs = ["archive", "imports", ".*", "build", "dist", "venv"]
+norecursedirs = [".*", "build", "dist", "venv"]

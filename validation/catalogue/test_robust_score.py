@@ -21,10 +21,8 @@ import pytest
 
 import robust_score as rs
 
-MERGED = Path(os.environ.get("MERGED_RUNS", "/Users/ssanjay/GitHub/epsm_studies/output/merged-rerun-2026-11/DELIVER"))
-STUDY = Path(os.environ.get(
-    "STUDY_OUTPUT",
-    "/Users/ssanjay/GitHub/epsm_studies/.claude/worktrees/catalogue-validation-91f815/output/catalogue_validation"))
+MERGED = Path(os.environ.get("MERGED_RUNS", "output/merged-rerun-2026-11/DELIVER"))
+STUDY = Path(os.environ.get("STUDY_OUTPUT", "output/catalogue_validation"))
 
 
 def need(path):
