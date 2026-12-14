@@ -9,6 +9,8 @@
    research fixture runner remains supported. Reusable prepared execution and
    result collection now live in Workflows and Studies; application acceptance
    harnesses should call those public APIs.
+3. [Teaching example study](teaching_example/README.md) packages the retained
+   `renovation-paired` study as the release asset EPSM Studio shows students.
 
 Notebooks run from fresh kernels against installed packages. Numerical agreement
 between fixture engines does not establish empirical prediction accuracy.
