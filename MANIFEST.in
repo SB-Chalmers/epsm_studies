@@ -6,3 +6,4 @@ recursive-include examples/engine_comparison *.py *.json *.md
 recursive-include docs *.md
 include examples/README.md
 include examples/01_portable_study.ipynb
+recursive-include examples/teaching_example *.py *.md
