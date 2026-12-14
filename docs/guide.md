@@ -43,35 +43,24 @@ study-owned reporting while leaving simulation to Core/RC and reusable execution
 to Workflows. The fixture assumptions are explicit and do not establish empirical
 validation of either engine.
 
-## Historical Workflows transfer
+## Retired historical material
 
-`archive/workflows_2026_10_14/` preserves tracked source, tests, configurations,
-examples and documentation from Workflows commit
-`1e49fa212f26ed80e6c2dce173cf5caa87a8b5b2`. `ARCHIVE.json` lists SHA256 checksums.
-Simulation outputs and external raw datasets are not copied.
+Two historical collections were removed from this repository in December 2026.
+Both remain, with their checksum manifests, at
+[revision 9ff325e](https://github.com/SB-Chalmers/epsm_studies/tree/9ff325e77772ddd24cd7bbaa9df92bb2f2d1ba02) and in the git history:
 
-The formerly importable `src/epsm_studies/legacy_workflows/` implementations
-now reside in `archive/2026-10-14/src/epsm_studies/legacy_workflows/`. Their
-original bytes and package metadata are recorded in
-[ARCHIVE.json](../archive/2026-10-14/ARCHIVE.json).
-The legacy extra and compatibility imports have been retired. These files are
-unsupported historical material, excluded from the installed package and normal
-test discovery. They have no execution, repair or reproduction commitment.
-The generic `PaperStudy` API and its tests remain active.
+- `archive/`: the Workflows transfer from Workflows commit
+  `1e49fa212f26ed80e6c2dce173cf5caa87a8b5b2` (national stock exploration, MF
+  revisions, cohort transfer, archetype diagnosis, the surrogate campaign and
+  weather-imputation study sources) and the former
+  `src/epsm_studies/legacy_workflows/` implementations.
+- `imports/epsm_data_harmonisation/`: historical LoD2 fitting/validation,
+  frozen-baseline and cohort-profile evidence transferred from Data.
 
-The transfer includes national stock exploration, MF revisions, cohort transfer,
-archetype diagnosis, the surrogate campaign and weather-imputation study sources.
-Old assumptions and source hashes remain inspectable. See the
-[archive index](../archive/README.md) for the retained collections and their scope.
-
-## Data validation transfer
-
-`imports/epsm_data_harmonisation/` retains historical LoD2 fitting/validation,
-frozen-baseline and cohort-profile evidence transferred from Data. `TRANSFER.json`
-records original relative paths and verified checksums. This collection is archived
-evidence: its location is retained because Data source provenance refers to these
-paths. It is excluded from installation and normal test discovery. Current
-construction defaults and original source evidence remain owned by Data.
+They are unsupported historical material with no execution, repair or
+reproduction commitment. Current construction defaults and original source
+evidence are owned by Data. The generic `PaperStudy` API and its tests remain
+active.
 
 ## Operation logging
 
