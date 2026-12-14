@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use EPSM Studies in your research, please cite it as below, with the version you used."
+title: "EPSM Studies: portable study definitions and comparison reports"
+type: software
+authors:
+  - family-names: Somanath
+    given-names: Sanjay
+    affiliation: Chalmers University of Technology
+  - family-names: Hollberg
+    given-names: Alexander
+    affiliation: Chalmers University of Technology
+repository-code: "https://github.com/SB-Chalmers/epsm_studies"
+license: MIT
+abstract: "Portable EPSM study definitions, research protocols, retained results and comparison reports."
+keywords:
+  - reproducible research
+  - urban building energy modelling
+  - renovation
+  - building energy simulation
