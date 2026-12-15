@@ -19,3 +19,16 @@ def test_metadata_has_what_an_index_page_needs():
     assert project["readme"] == "README.md"
     assert project["license"] == "MIT"
     assert {"Repository", "Issues"} <= set(project["urls"])
+
+
+def test_package_help_names_things_that_exist():
+    import epsm_studies
+
+    text = epsm_studies.__doc__
+    assert "First steps" in text and "docs/guide.md" in text
+    for name in ("PackageComparison", "Study", "StudyResults"):
+        assert name in text and hasattr(epsm_studies, name)
+    for method in ("evaluate", "compare"):
+        assert hasattr(epsm_studies.PackageComparison, method)
+    for method in ("table", "plot", "best", "export"):
+        assert hasattr(epsm_studies.packages.PackageComparisonResult, method)
