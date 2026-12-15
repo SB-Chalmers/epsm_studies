@@ -682,6 +682,64 @@ class StudyResults:
         return compare_energy_results(*results, reference_identity=identities[0],
             candidate_identity=identities[1], expected_time_axis=expected_time_axis, signal=signal)
 
+    @staticmethod
+    def _records(rows):
+        return [{**{key: row[key] for key in ("index", "case_id", "name", "status", "attempt_id",
+                    "evaluation_id", "energy_accepted", "lca_status", "result_complete")},
+                 **row["axes"], **row["metrics"]} for row in rows]
+
+    def to_dataframe(self, **selectors):
+        """Return the metadata table as a pandas DataFrame, one row per case.
+
+        Axes and scalar metrics become columns, as in the CSV export. Failed
+        and unrun cases are kept, with missing values left empty. No hourly
+        arrays are read. Needs pandas.
+        """
+        import pandas
+
+        return pandas.DataFrame(self._records(self.select(**selectors)))
+
+    def plot(self, metric="space_heating_demand_kwh", *, ax=None, **selectors):
+        """Draw one scalar metric per case as bars; needs matplotlib.
+
+        A case without a known value gets no bar and the label "not known",
+        so a missing result is never drawn as zero. The values are the saved
+        index's, so no hourly arrays are read.
+
+        Parameters
+        ----------
+        metric : str
+            A scalar metric in the table rows, such as
+            ``"space_heating_demand_kwh"`` or ``"total_gwp_kgco2e"``.
+        ax : matplotlib.axes.Axes, optional
+            Axes to draw on. A new figure is made when omitted.
+        **selectors
+            Exact entry or axis values, as in :meth:`select`.
+
+        Returns
+        -------
+        matplotlib.axes.Axes
+        """
+        rows = self.select(**selectors)
+        if not any(metric in row["metrics"] for row in rows):
+            known = sorted({key for row in rows for key in row["metrics"]})
+            raise ValueError(f"No selected case has the metric {metric!r}; known metrics: {known}")
+        import matplotlib.pyplot as plt
+
+        if ax is None:
+            _, ax = plt.subplots(figsize=(max(4.0, 0.6 * len(rows) + 2), 3.5))
+        labels = [str(row["name"] or row["case_id"][:8]) for row in rows]
+        for position, row in enumerate(rows):
+            value = row["metrics"].get(metric)
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                ax.bar(position, value, color="#4c78a8")
+            else:
+                ax.text(position, 0, "not known", rotation=90, ha="center", va="bottom", color="0.4")
+        ax.set_xticks(range(len(rows)), labels, rotation=45, ha="right")
+        ax.set_ylabel(metric)
+        ax.set_title(self.spec.name)
+        return ax
+
     @operation("study.results.export")
     def export(self, path, *, format=None, **selectors):
         """Publish an independent CSV/JSON metadata table, refusing overwrite.
@@ -697,11 +755,7 @@ class StudyResults:
             return publish_json(path, {"format": "epsm-study-table/1", "archive_id": self.id, "rows": rows})
         if format != "csv":
             raise ValueError("Study table export format must be csv or json")
-        records = []
-        for row in rows:
-            records.append({**{key: row[key] for key in ("index", "case_id", "name", "status", "attempt_id",
-                         "evaluation_id", "energy_accepted", "lca_status", "result_complete")},
-                            **row["axes"], **row["metrics"]})
+        records = self._records(rows)
         fields = list(dict.fromkeys(key for row in records for key in row))
         if not fields:
             fields = ["case_id", "status"]
@@ -727,6 +781,6 @@ class StudyResults:
 
     def __repr__(self):
         coverage = self.coverage()
-        return f"StudyResults(name={short(self.spec.name)}, cases={coverage['total']}, complete={coverage['complete']}, id='{self.id[:12]}'). Next: .table() or .coverage()"
+        return f"StudyResults(name={short(self.spec.name)}, cases={coverage['total']}, complete={coverage['complete']}, id='{self.id[:12]}'). Next: .table(), .plot(metric) or .export(path)"
 
     __str__ = __repr__

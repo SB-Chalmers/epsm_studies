@@ -214,3 +214,27 @@ def test_protocol_runs_with_epsm_and_rc(tmp_path):
         # Carbon and cost are values, or missing with the reason; never zero.
         for name in ("carbon_saving_kgco2e_m2", "extra_global_cost_m2"):
             assert row[name] is not None or row["missing"]
+
+
+def test_results_have_the_shared_table_plot_and_dataframe_shape():
+    pytest.importorskip("matplotlib").use("Agg")
+    pandas = pytest.importorskip("pandas")
+    result = PackageComparison("p", "Which package?", [ENVELOPE, STAGED]).compare(ROWS)
+    summary = result.table()
+    assert summary == [dict(row) for row in result.summary]
+    summary[0]["package"] = "changed"
+    assert result.summary[0]["package"] != "changed"
+    assert len(result.table("buildings")) == len(result.rows)
+    with pytest.raises(ValueError, match="kind"):
+        result.table("other")
+    frame = result.to_dataframe()
+    assert isinstance(frame, pandas.DataFrame) and len(frame) == len(result.summary)
+    assert list(result.to_dataframe("buildings").columns)[:2] == ["building", "package"]
+    for indicator in ("carbon_saving_kgco2e_m2", "energy_saving_kwh_m2"):
+        ax = result.plot(indicator)
+        known = sum(row[indicator] is not None for row in result.summary)
+        assert len(ax.patches) == known
+        assert len(ax.texts) == len(result.summary) - known
+    with pytest.raises(ValueError, match="Unknown indicator"):
+        result.plot("package")
+    assert "\n" not in repr(result) and len(repr(result)) <= 160
