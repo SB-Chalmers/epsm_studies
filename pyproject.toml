@@ -7,9 +7,24 @@ name = "epsm_studies"
 version = "0.5.1"
 description = "EPSM study authoring, portable outcomes and general reporting"
 requires-python = ">=3.11"
+authors = [{name = "EPSM Development contributors"}]
+keywords = ["building-energy", "ubem", "studies", "reporting", "sweden"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/SB-Chalmers/epsm_studies"
+Issues = "https://github.com/SB-Chalmers/epsm_studies/issues"
 
 [project.optional-dependencies]
 workflows = ["epsm_workflows[epsm]>=0.5.0"]

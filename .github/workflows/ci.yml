@@ -27,6 +27,13 @@ jobs:
       run: |
         python -m pytest -q
         python -m build --wheel
+    # The built wheel must install and import without the source tree.
+    - name: Install the wheel in a fresh environment
+      run: |
+        python -m venv "$RUNNER_TEMP/fresh"
+        "$RUNNER_TEMP/fresh/bin/python" -m pip install -q dist/epsm_studies-*.whl
+        cd "$RUNNER_TEMP"
+        "$RUNNER_TEMP/fresh/bin/python" -c "import importlib.metadata as m, epsm_studies; assert m.version('epsm_studies') == epsm_studies.__version__; print('epsm_studies', epsm_studies.__version__)"
     - name: Build the API reference and run docstring examples
       run: |
         python -m sphinx -b html -W --keep-going docs build/docs
