@@ -1,5 +1,12 @@
 # Unreleased
 
+## Comparing renovation packages, one page
+
+[Comparing renovation packages](docs/package-comparison.md) explains the
+`PackageComparison` protocol for researchers: what it fixes and why, evaluating a
+portfolio with it, reading `compare()` and `best()`, and comparing rows from
+`evaluate_portfolio` or a JSON export. A test runs its code (#53).
+
 ## Printouts suggest the next step
 
 `Study`, `StudySpec`, `StudyResults` and `PaperStudy` print one short line that ends

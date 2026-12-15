@@ -49,6 +49,7 @@ validation of either engine.
 packages, is best on energy, carbon and cost?". It records the packages (EPSM
 `RenovationPackage` and `StagedPackage`) and every `Portfolio.evaluate` choice that
 changes results, so two comparisons with the same identity answer the same question.
+[Comparing renovation packages](package-comparison.md) walks through it step by step.
 
 ```python
 import epsm
