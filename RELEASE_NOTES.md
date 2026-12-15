@@ -1,3 +1,10 @@
+# Unreleased
+
+An API reference is built from the docstrings with Sphinx (`docs/conf.py`,
+`docs/index.rst`, the new `docs` extra). Pull-request checks build it with `-W` and
+run the docstring examples; release verification also runs the portable study
+notebook in a fresh kernel. `CONTRIBUTING.md` points to the shared handbook (#35).
+
 # Release 0.5.1 — open sibling bounds and RC 0.12 settings (13 November 2026)
 
 The `workflows` extra declares only a lower bound (`epsm_workflows[epsm]>=0.5.0`),
