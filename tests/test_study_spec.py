@@ -260,3 +260,13 @@ def test_printouts_end_with_the_next_step_even_for_long_names():
         text = repr(obj)
         assert "\n" not in text and len(text) <= 160, text
         assert "Next: " in text, text
+
+
+def test_check_reports_authoring_readiness_and_validate_is_gone():
+    pytest.importorskip("epsm_workflows", reason="Optional execution integration")
+    study = Study("Pilot", samples=3, seed=4, engines=["epsm_rc"])
+    report = study.check()
+    assert set(report) == {"workflow_id", "ready", "case_count", "diagnostics"}
+    assert report["ready"] is False and report["diagnostics"]
+    assert "Next: .check()" in repr(study)
+    assert not hasattr(study, "validate")

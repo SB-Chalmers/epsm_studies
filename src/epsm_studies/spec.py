@@ -102,7 +102,7 @@ class StudySpec:
     Notes
     -----
     Construction and inspection perform no I/O. Properties return detached copies.
-    Use ``Study.validate()`` for owner validation before preparing execution.
+    Use ``Study.check()`` for owner validation before preparing execution.
 
     Examples
     --------

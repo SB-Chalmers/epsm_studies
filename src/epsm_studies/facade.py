@@ -148,9 +148,13 @@ class Study:
         """
         return self._edit("resolve_inputs", directory=directory)
 
-    def validate(self):
-        """Ask Workflows and model owners for authoring/preflight diagnostics."""
-        return self._owner().validate()
+    def check(self):
+        """Say whether the study meets its authoring requirements, and what is missing.
+
+        Returns Workflows' report: ``workflow_id``, ``ready``, ``case_count`` (empty
+        here; ``preview()`` expands the cases) and ``diagnostics``.
+        """
+        return self._owner().check(cases=False)
 
     def preview(self):
         """Ask Workflows to expand the intended case matrix without execution."""
@@ -221,6 +225,6 @@ class Study:
         return self.spec.summary()
 
     def __repr__(self):
-        return f"Study(name={short(self.spec.name)}, revision='{self.id[:12]}'). Next: .validate(), then .run(directory)"
+        return f"Study(name={short(self.spec.name)}, revision='{self.id[:12]}'). Next: .check(), then .run(directory)"
 
     __str__ = __repr__

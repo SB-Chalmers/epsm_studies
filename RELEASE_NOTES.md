@@ -1,5 +1,14 @@
 # Unreleased
 
+## Renamed or removed
+
+| Old name | Replacement |
+| --- | --- |
+| `Study.validate()` (#55) | `Study.check()` |
+
+The agreed verb for checking readiness is `check`. There is no alias. This needs the
+Workflows release in which `WorkflowSpec.validate()` became `check(cases=False)`.
+
 ## Comparing renovation packages, one page
 
 [Comparing renovation packages](docs/package-comparison.md) explains the
@@ -11,7 +20,7 @@ portfolio with it, reading `compare()` and `best()`, and comparing rows from
 
 `Study`, `StudySpec`, `StudyResults` and `PaperStudy` print one short line that ends
 with what to do next, for example `Study(name='Envelope alternatives', revision=...).
-Next: .validate(), then .run(directory)`. The package-comparison printouts use the same
+Next: .check(), then .run(directory)`. The package-comparison printouts use the same
 "Next:" wording (#34).
 
 ## PyPI packaging

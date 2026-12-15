@@ -43,7 +43,7 @@ An editable draft can be incomplete. Use `add_subject(id=..., source=...)` and
 `add_weather(id=..., request=...)` for supported unresolved acquisition requests,
 then explicitly call `resolve_inputs(directory=...)`. File/provider access occurs
 only in that delegated resolution step; saving, loading and schema inspection do
-not acquire data. `validate()` and `preview()` expose missing inputs before
+not acquire data. `check()` and `preview()` expose missing inputs before
 `prepare()` freezes the case matrix. No simulation starts during these operations.
 The currently supported authoring type is `parametric`; its workflow method
 selects LHS, Monte Carlo or comparative templates. Saved opaque study types can
