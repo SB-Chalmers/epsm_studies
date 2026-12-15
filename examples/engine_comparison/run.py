@@ -66,8 +66,10 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True, help="New directory; never overwrite a previous study")
     args = parser.parse_args(argv)
     from shapely.geometry import Polygon
-    from epsm_core import (Building, FoundationSpec, GainPartitionSpec, GeometrySpec,
-                           GroundTemperatureSpec, ScheduleSpec, Weather, run_building)
+    from epsm_core import Building, Weather
+    from epsm_core.building_adapter import run_building
+    from epsm_core.specs import (FoundationSpec, GainPartitionSpec, GeometrySpec,
+                                 GroundTemperatureSpec, ScheduleSpec)
     from epsm_core.compiler import EnergyPlusCompiler
     from epsm_core.weather import hourly_axis
     from epsm_rc import RCSettings, simulate_building

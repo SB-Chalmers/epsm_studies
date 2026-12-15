@@ -64,14 +64,14 @@ comparison = PackageComparison(
     factors="constant", prices="constant")
 comparison.save("outputs/packages/protocol.json")
 
-results = comparison.evaluate(portfolio, workers=4)  # epsm.PortfolioResults
+results = comparison.evaluate(portfolio, workers=4)  # epsm.portfolio_results.PortfolioResults
 compared = comparison.compare(results)
 compared.summary          # per package and stage, over the buildings
 compared.best("abatement_cost_per_tco2e")
 compared.export("outputs/packages/comparison")
 ```
 
-`compare_packages(results)` also takes rows from `epsm_workflows.evaluate_portfolio`
+`compare_packages(results)` also takes rows from `epsm_workflows.portfolio.evaluate_portfolio`
 or an EPSM JSON export, and needs no engine. Each row is compared with its own
 building's baseline per m² of reference area. Savings are baseline minus row; extra
 global cost is row minus baseline, so a negative value means the package pays for

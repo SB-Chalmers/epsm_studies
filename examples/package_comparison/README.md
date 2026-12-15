@@ -29,7 +29,7 @@ The output folder holds:
   with how many buildings each value covers and which were left out and why;
 - `comparison/protocol.json`: the protocol, so the comparison can be rerun.
 
-For a larger portfolio, run the same packages with `epsm_workflows.evaluate_portfolio`
+For a larger portfolio, run the same packages with `epsm_workflows.portfolio.evaluate_portfolio`
 (locally or on Vera) and pass its results to `comparison.compare(...)`.
 
 ## What the numbers do and don't say
