@@ -481,3 +481,22 @@ def test_nonfinite_legacy_array_is_rejected_when_explicitly_read(tmp_path):
     assert results.coverage()["complete"] is False
     with pytest.raises(ValueError, match="nonfinite"):
         results.hourly(0)
+
+
+def test_table_plot_and_dataframe_share_the_index_rows_and_show_missing_cases(tmp_path):
+    pytest.importorskip("matplotlib").use("Agg")
+    pandas = pytest.importorskip("pandas")
+    spec, plan = prepared(tmp_path, partial=True, annual=True)
+    results = StudyResults.collect(spec, plan, tmp_path / "archive")
+    rows = results.table()
+    frame = results.to_dataframe()
+    assert isinstance(frame, pandas.DataFrame) and len(frame) == len(rows)
+    assert {"case_id", "status"} <= set(frame.columns)
+    metric = next(key for row in rows for key in row["metrics"])
+    known = sum(isinstance(row["metrics"].get(metric), (int, float)) for row in rows)
+    ax = results.plot(metric)
+    assert len(ax.patches) == known and 0 < known < len(rows)
+    assert [text.get_text() for text in ax.texts] == ["not known"] * (len(rows) - known)
+    with pytest.raises(ValueError, match="known metrics"):
+        results.plot("no_such_metric")
+    assert "\n" not in repr(results) and len(repr(results)) <= 160

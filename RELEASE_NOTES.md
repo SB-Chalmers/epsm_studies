@@ -1,5 +1,14 @@
 # Unreleased
 
+## Results have the shared shape
+
+`StudyResults` gains `plot(metric)` and `to_dataframe()`, and `PackageComparisonResult`
+gains `table()`, `plot(indicator)` and `to_dataframe()`, so every EPSM result has
+`table()`, `plot()`, `export()` and `to_dataframe()`. A case or package stage without a
+known value is labelled "not known" in a plot and is never drawn as zero. Plots need
+matplotlib and data frames need pandas; neither is loaded until asked for. Nothing is
+renamed (#57).
+
 ## Renamed or removed
 
 | Old name | Replacement |

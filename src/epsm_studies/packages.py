@@ -350,6 +350,64 @@ class PackageComparisonResult:
         lowest = indicator in {"abatement_cost_per_tco2e", "extra_global_cost_m2"}
         return (min if lowest else max)(known, key=lambda row: row[indicator])
 
+    def table(self, kind="summary"):
+        """Return the rows as a list of dictionaries.
+
+        Parameters
+        ----------
+        kind : {"summary", "buildings"}
+            ``"summary"`` gives one row per package and stage over the
+            buildings; ``"buildings"`` gives one row per building, package
+            and stage. Missing values are ``None``.
+        """
+        if kind not in {"summary", "buildings"}:
+            raise ValueError("kind must be 'summary' or 'buildings'")
+        return [dict(row) for row in (self.summary if kind == "summary" else self.rows)]
+
+    def to_dataframe(self, kind="summary"):
+        """Return :meth:`table` as a pandas DataFrame; needs pandas."""
+        import pandas
+
+        columns = SUMMARY_COLUMNS if kind == "summary" else COLUMNS
+        return pandas.DataFrame(self.table(kind), columns=list(columns))
+
+    def plot(self, indicator="carbon_saving_kgco2e_m2", *, ax=None):
+        """Draw one indicator per package and stage as bars; needs matplotlib.
+
+        A package stage without a known value gets no bar and the label
+        "not known", so a missing value is never drawn as zero.
+
+        Parameters
+        ----------
+        indicator : str
+            A numeric summary column, such as ``"carbon_saving_kgco2e_m2"``,
+            ``"energy_saving_kwh_m2"`` or ``"extra_global_cost_m2"``.
+        ax : matplotlib.axes.Axes, optional
+            Axes to draw on. A new figure is made when omitted.
+
+        Returns
+        -------
+        matplotlib.axes.Axes
+        """
+        if indicator not in SUMMARY_COLUMNS or indicator in {"package", "stage_name", "left_out"}:
+            raise ValueError(f"Unknown indicator {indicator!r}")
+        import matplotlib.pyplot as plt
+
+        if ax is None:
+            _, ax = plt.subplots(figsize=(max(4.0, 0.7 * len(self.summary) + 2), 3.5))
+        labels = []
+        for position, row in enumerate(self.summary):
+            labels.append(f"{row['package']}, stage {row['stage']}")
+            value = _number(row[indicator])
+            if value is None:
+                ax.text(position, 0, "not known", rotation=90, ha="center", va="bottom", color="0.4")
+            else:
+                ax.bar(position, value, color="#4c78a8")
+        ax.axhline(0, color="0.3", linewidth=0.8)
+        ax.set_xticks(range(len(labels)), labels, rotation=45, ha="right")
+        ax.set_ylabel(SUMMARY_COLUMNS[indicator])
+        return ax
+
     def export(self, directory):
         """Write ``comparison.csv``, ``summary.csv`` and ``comparison.json``.
 
@@ -406,7 +464,7 @@ class PackageComparisonResult:
         buildings = len({row["building"] for row in self.rows})
         return (
             f"PackageComparisonResult({buildings} buildings, {len(self.summary)} "
-            "package stages; Next: .summary, .best() or .export(folder))"
+            "package stages; Next: .table(), .plot() or .export(folder))"
         )
 
 
