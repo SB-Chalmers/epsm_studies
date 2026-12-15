@@ -252,3 +252,11 @@ def test_composed_schema_keeps_discriminators_and_standalone_input_schemas_usabl
     assert workflow["x-epsm-inputs"] == owner_inputs
     glazing = Building(preset="illustrative-reference").facade.glazing.model_dump(mode="json")
     jsonschema.validate(glazing, workflow["x-epsm-inputs"]["facade.glazing"]["schema"])
+
+
+def test_printouts_end_with_the_next_step_even_for_long_names():
+    spec = StudySpec("x" * 500, question="q", workflow=copy.deepcopy(WORKFLOW))
+    for obj in (spec, Study(spec)):
+        text = repr(obj)
+        assert "\n" not in text and len(text) <= 160, text
+        assert "Next: " in text, text

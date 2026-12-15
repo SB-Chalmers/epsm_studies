@@ -727,6 +727,6 @@ class StudyResults:
 
     def __repr__(self):
         coverage = self.coverage()
-        return f"StudyResults(name={short(self.spec.name)}, cases={coverage['total']}, complete={coverage['complete']}, id='{self.id[:12]}')"
+        return f"StudyResults(name={short(self.spec.name)}, cases={coverage['total']}, complete={coverage['complete']}, id='{self.id[:12]}'). Next: .table() or .coverage()"
 
     __str__ = __repr__

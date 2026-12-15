@@ -1,5 +1,12 @@
 # Unreleased
 
+## Printouts suggest the next step
+
+`Study`, `StudySpec`, `StudyResults` and `PaperStudy` print one short line that ends
+with what to do next, for example `Study(name='Envelope alternatives', revision=...).
+Next: .validate(), then .run(directory)`. The package-comparison printouts use the same
+"Next:" wording (#34).
+
 ## PyPI packaging
 
 The version is written in `pyproject.toml`, so tools can read it without building, and the

@@ -220,6 +220,6 @@ class Study:
         return self.spec.summary()
 
     def __repr__(self):
-        return f"Study(name={short(self.spec.name)}, revision='{self.id[:12]}')"
+        return f"Study(name={short(self.spec.name)}, revision='{self.id[:12]}'). Next: .validate(), then .run(directory)"
 
     __str__ = __repr__
