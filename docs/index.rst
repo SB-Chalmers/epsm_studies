@@ -29,3 +29,14 @@ Engine comparison
 .. autofunction:: epsm_studies.compare_energy_results
 
 .. autofunction:: epsm_studies.write_comparison_report
+
+Package comparison
+------------------
+
+.. autoclass:: epsm_studies.PackageComparison
+   :members: open, save, from_study, id, package_names, evaluate_options, packages, evaluate, compare
+
+.. autofunction:: epsm_studies.compare_packages
+
+.. autoclass:: epsm_studies.packages.PackageComparisonResult
+   :members: best, export
