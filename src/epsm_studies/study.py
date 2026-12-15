@@ -72,7 +72,7 @@ class PaperStudy:
         name = self.name if len(self.name) <= 64 else self.name[:61] + "..."
         while len(repr(name)) > 70:
             name = name[:-4] + "..."
-        return f"PaperStudy(name={name!r}, plans={len(self.plan_ids)})"
+        return f"PaperStudy(name={name!r}, plans={len(self.plan_ids)}). Next: .save(path)"
 
     __str__ = __repr__
 

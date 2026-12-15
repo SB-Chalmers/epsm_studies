@@ -87,7 +87,7 @@ def test_protocol_has_one_identity_and_reads_back(tmp_path):
     assert other.id != protocol.id
     with pytest.raises(ValueError, match="immutable"):
         other.save(path)
-    assert "try .evaluate(portfolio)" in repr(protocol)
+    assert "Next: .evaluate(portfolio)" in repr(protocol)
 
 
 def test_protocol_refuses_unclear_choices():

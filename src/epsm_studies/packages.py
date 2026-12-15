@@ -282,7 +282,7 @@ class PackageComparison:
     def __repr__(self):
         return (
             f"PackageComparison({self.study.name!r}, {len(self.package_names)} packages; "
-            "try .evaluate(portfolio), then .compare(results))"
+            "Next: .evaluate(portfolio), then .compare(results))"
         )
 
 
@@ -406,7 +406,7 @@ class PackageComparisonResult:
         buildings = len({row["building"] for row in self.rows})
         return (
             f"PackageComparisonResult({buildings} buildings, {len(self.summary)} "
-            "package stages; try .summary, .best() or .export(folder))"
+            "package stages; Next: .summary, .best() or .export(folder))"
         )
 
 

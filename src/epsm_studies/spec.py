@@ -208,6 +208,6 @@ class StudySpec:
                           metadata=self.metadata, protocol=self.protocol, reporting=self.reporting)
 
     def __repr__(self):
-        return f"StudySpec(name={short(self.name)}, id='{self.id[:12]}', workflow={short(self.workflow['format'], 35)})"
+        return f"StudySpec(name={short(self.name)}, id='{self.id[:12]}', workflow={short(self.workflow['format'], 35)}). Next: Study(spec)"
 
     __str__ = __repr__
