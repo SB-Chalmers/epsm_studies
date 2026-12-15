@@ -9,7 +9,7 @@ Studies
 -------
 
 .. autoclass:: epsm_studies.Study
-   :members: open, save, to_dict, from_dict, set, vary, add_subject, add_weather, add_scenario, resolve_inputs, validate, preview, prepare, run, cancel, resume, archive, results, summary
+   :members: open, save, to_dict, from_dict, set, vary, add_subject, add_weather, add_scenario, resolve_inputs, check, preview, prepare, run, cancel, resume, archive, results, summary
 
 .. autoclass:: epsm_studies.StudySpec
    :members: to_dict, from_dict, schema, summary, with_workflow
