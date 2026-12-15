@@ -1,4 +1,26 @@
-"""Named research protocols; reusable search/execution lives in epsm_workflows."""
+"""Named research protocols and their kept results.
+
+First steps, comparing renovation packages over a set of buildings::
+
+    import epsm
+    from epsm_studies import PackageComparison
+
+    protocol = PackageComparison(
+        "envelope-or-heat-pump",
+        "Which package saves most carbon per krona?",
+        [epsm.RenovationPackage.standard("envelope"),
+         epsm.RenovationPackage.standard("heat_pump")],
+    )
+    result = protocol.compare(protocol.evaluate(portfolio))   # an epsm.Portfolio
+    result.table()                  # also .plot(), .best(), .export(folder)
+
+``PackageComparison`` is one page: a question, the packages and the settings, saved
+with its results. ``Study`` wraps a Workflows study design with a name and a
+question, and ``StudyResults`` is its permanent archive. Reusable search and
+execution live in ``epsm_workflows``. Printing these objects names the next step.
+
+The guide is at https://github.com/SB-Chalmers/epsm_studies/blob/main/docs/guide.md.
+"""
 
 import logging as _stdlib_logging
 
