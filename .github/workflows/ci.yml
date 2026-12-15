@@ -30,7 +30,7 @@ jobs:
     - name: Build the API reference and run docstring examples
       run: |
         python -m sphinx -b html -W --keep-going docs build/docs
-        python -m pytest -q -p no:cacheprovider --doctest-modules --pyargs epsm_studies.spec
+        python -m pytest -q -p no:cacheprovider --doctest-modules --pyargs epsm_studies.spec epsm_studies.packages
   artefacts:
     uses: SB-Chalmers/epsm_development/.github/workflows/artefact-check.yml@dev
     with:

@@ -43,6 +43,43 @@ study-owned reporting while leaving simulation to Core/RC and reusable execution
 to Workflows. The fixture assumptions are explicit and do not establish empirical
 validation of either engine.
 
+## Comparing renovation packages
+
+`PackageComparison` is a protocol for the question "which package, or which order of
+packages, is best on energy, carbon and cost?". It records the packages (EPSM
+`RenovationPackage` and `StagedPackage`) and every `Portfolio.evaluate` choice that
+changes results, so two comparisons with the same identity answer the same question.
+
+```python
+import epsm
+from epsm_studies import PackageComparison
+
+envelope = epsm.RenovationPackage.standard("envelope")
+heat_pump = epsm.RenovationPackage.standard("heat_pump")
+staged = epsm.StagedPackage("Envelope, then heat pump",
+                            [(2027, envelope), (2035, heat_pump)])
+comparison = PackageComparison(
+    "envelope-or-staged", "Is the staged pathway worth its extra cost?",
+    [envelope, heat_pump, staged], period=(2027, 2076), discount_rate=0.03,
+    factors="constant", prices="constant")
+comparison.save("outputs/packages/protocol.json")
+
+results = comparison.evaluate(portfolio, workers=4)  # epsm.PortfolioResults
+compared = comparison.compare(results)
+compared.summary          # per package and stage, over the buildings
+compared.best("abatement_cost_per_tco2e")
+compared.export("outputs/packages/comparison")
+```
+
+`compare_packages(results)` also takes rows from `epsm_workflows.evaluate_portfolio`
+or an EPSM JSON export, and needs no engine. Each row is compared with its own
+building's baseline per m² of reference area. Savings are baseline minus row; extra
+global cost is row minus baseline, so a negative value means the package pays for
+itself over the period. The abatement cost is left blank unless carbon is saved.
+Portfolio values weight by floor area over the buildings where each value is known,
+and say how many buildings that is; buildings with a missing value are listed in
+`left_out` with the reason. See the [example](../examples/package_comparison/README.md).
+
 ## Retired historical material
 
 Two historical collections were removed from this repository in December 2026.

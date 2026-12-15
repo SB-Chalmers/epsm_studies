@@ -11,6 +11,9 @@
    harnesses should call those public APIs.
 3. [Teaching example study](teaching_example/README.md) packages the retained
    `renovation-paired` study as the release asset EPSM Studio shows students.
+4. [Package comparison protocol](package_comparison/README.md) compares envelope,
+   heat pump and a staged pathway on energy, climate impact and cost. It needs
+   epsm with `Portfolio` and the RC engine.
 
 Notebooks run from fresh kernels against installed packages. Numerical agreement
 between fixture engines does not establish empirical prediction accuracy.
