@@ -170,7 +170,8 @@ class Study:
         are never serialized. Retrieve explicitly before collecting an archive.
         """
         _workflow_type()
-        from epsm_workflows import run_local, validate_plan, VeraExecutor
+        from epsm_workflows import VeraExecutor
+        from epsm_workflows.execution import run_local, validate_plan
         root = Path(directory)
         plan = validate_plan(root)
         frozen = read_json(root / "workflow.json") if (root / "workflow.json").exists() else {}
@@ -192,7 +193,7 @@ class Study:
 
     def cancel(self, directory):
         """Request graceful local cancellation; existing attempts remain retained."""
-        from epsm_workflows import cancel
+        from epsm_workflows.execution import cancel
         root = Path(directory)
         if (root / "workflow.json").exists() and read_json(root / "workflow.json").get("execution", {}).get("executor") == "vera":
             raise ValueError("Remote cancellation is not exposed by the Studies facade; use the scheduler explicitly")
@@ -200,7 +201,7 @@ class Study:
 
     def resume(self, directory):
         """Clear a local cancellation request without executing or discarding evidence."""
-        from epsm_workflows import resume
+        from epsm_workflows.execution import resume
         root = Path(directory)
         if (root / "workflow.json").exists() and read_json(root / "workflow.json").get("execution", {}).get("executor") == "vera":
             raise ValueError("Remote resume is not exposed by the Studies facade; use the scheduler explicitly")

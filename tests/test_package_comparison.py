@@ -168,13 +168,14 @@ def test_results_json_export_and_unknown_packages(tmp_path):
 
 def test_protocol_runs_with_epsm_and_rc(tmp_path):
     epsm = pytest.importorskip("epsm")
+    epsm_core = pytest.importorskip("epsm_core")
     pytest.importorskip("epsm_rc")
     pytest.importorskip("epsm.portfolio")
     from importlib.resources import files
 
     from shapely.geometry import box
 
-    weather = epsm.Weather.from_epw(files("epsm_rc") / "data/epw/goteborg.epw")
+    weather = epsm_core.Weather.from_epw(files("epsm_rc") / "data/epw/goteborg.epw")
     portfolio = epsm.Portfolio.from_archetypes(
         [
             {

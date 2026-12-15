@@ -121,13 +121,13 @@ def test_study_json_rejects_duplicate_fields_and_preserves_existing_file(tmp_pat
 def test_run_honors_frozen_worker_and_executor_choices(monkeypatch, tmp_path):
     pytest.importorskip("epsm_workflows", reason="Optional execution integration")
     from epsm_workflows import VeraExecutor
-    import epsm_workflows
+    import epsm_workflows.execution
     from epsm_studies._records import digest
     workflow = {**WORKFLOW, "execution": {"executor": "local", "workers": 3}}
     (tmp_path / "workflow.json").write_text(json.dumps(workflow))
     calls = []
-    monkeypatch.setattr(epsm_workflows, "validate_plan", lambda path: {"environment": {"workflow_id": digest(workflow)}})
-    monkeypatch.setattr(epsm_workflows, "run_local", lambda path, **kw: calls.append((path, kw)) or {"succeeded": 1})
+    monkeypatch.setattr(epsm_workflows.execution, "validate_plan", lambda path: {"environment": {"workflow_id": digest(workflow)}})
+    monkeypatch.setattr(epsm_workflows.execution, "run_local", lambda path, **kw: calls.append((path, kw)) or {"succeeded": 1})
     study = Study(StudySpec("Run", workflow=WORKFLOW))
     assert study.run(tmp_path) == {"succeeded": 1}
     assert calls[-1][1]["workers"] == 3

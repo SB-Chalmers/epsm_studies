@@ -265,7 +265,7 @@ class PackageComparison:
 
         Returns
         -------
-        epsm.PortfolioResults
+        epsm.portfolio_results.PortfolioResults
         """
         allowed = {"workers", "directory", "engine_options"}
         if set(run) - allowed:
@@ -415,7 +415,7 @@ def compare_packages(results, *, packages=None, protocol=None):
 
     Parameters
     ----------
-    results : epsm.PortfolioResults, iterable of dict, or path
+    results : epsm.portfolio_results.PortfolioResults, iterable of dict, or path
         Rows from ``Portfolio.evaluate``, or its JSON export.
     packages : sequence of str, optional
         Package names to compare, in this order. Every package in the results
