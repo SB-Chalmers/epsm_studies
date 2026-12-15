@@ -1,3 +1,13 @@
+# Unreleased
+
+`PackageComparison` records a protocol comparing renovation packages, staged ones
+included, on energy, climate impact and cost: the question, the packages and every
+`Portfolio.evaluate` choice that changes results, as a `PaperStudy` with its own
+identity. `compare_packages` puts each package and stage next to the building's
+baseline per m², adds the abatement cost (extra global cost per tonne CO2e saved)
+and averages the portfolio by floor area. Missing values stay missing with their
+reason. See `examples/package_comparison` (#33).
+
 # Release 0.5.1 — open sibling bounds and RC 0.12 settings (13 November 2026)
 
 The `workflows` extra declares only a lower bound (`epsm_workflows[epsm]>=0.5.0`),
