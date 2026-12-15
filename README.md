@@ -46,6 +46,7 @@ the [study platform guide](docs/study-platform.md) covers setup and result archi
 ## Documentation
 
 - [Detailed guide](docs/guide.md)
+- [Comparing renovation packages](docs/package-comparison.md): the PackageComparison protocol
 - [Study authoring and result archives](docs/study-platform.md)
 - [Examples](examples/README.md)
 - [Engine comparison fixtures](examples/engine_comparison/README.md)
